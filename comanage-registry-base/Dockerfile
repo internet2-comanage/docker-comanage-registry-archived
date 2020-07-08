@@ -87,8 +87,6 @@ COPY comanage_utils.sh /usr/local/lib/
 COPY comanage_shibboleth_sp_utils.sh /usr/local/lib/
 COPY docker-comanage-entrypoint /usr/local/bin/
 
-VOLUME ${COMANAGE_REGISTRY_DIR}/local
-
 EXPOSE 80 443
 
 # Allow values for first administrator bootstrapped into the

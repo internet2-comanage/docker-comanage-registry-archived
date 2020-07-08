@@ -65,6 +65,4 @@ RUN a2ensite 000-comanage
 
 COPY docker-comanage-shibboleth-sp-entrypoint /usr/local/bin/
 
-VOLUME /etc/shibboleth
-
 ENTRYPOINT ["/usr/bin/supervisord", "-c", "/usr/local/etc/supervisord.conf"]
