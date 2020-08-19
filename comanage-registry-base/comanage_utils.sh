@@ -434,9 +434,9 @@ EOF
         php_string+="'username' => '${COMANAGE_REGISTRY_EMAIL_ACCOUNT}',"
     fi
 
-    if [[ -n "${COMANAGE_REGISTRY_EMAIL_PASSWORD}" ]]; then
+    if [[ -n "${COMANAGE_REGISTRY_EMAIL_ACCOUNT_PASSWORD}" ]]; then
         php_string+=$'\n\t\t'
-        php_string+="'password' => '${COMANAGE_REGISTRY_EMAIL_PASSWORD}',"
+        php_string+="'password' => '${COMANAGE_REGISTRY_EMAIL_ACCOUNT_PASSWORD}',"
     fi
 
     php_string+=$'\n\t\t);\n\n}\n';
