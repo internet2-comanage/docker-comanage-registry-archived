@@ -59,7 +59,7 @@ function comanage_ldap_utils::add_schemas() {
     declare -a schema_files=()
 
     # Schema required by COmanage.
-    local comanage_required="edumember eduperson openssh-lpk voperson"
+    local comanage_required="edumember eduperson openssh-lpk voperson voposixaccount"
     local schema_dir="/etc/ldap/schema"
     local schema_name
     for schema_name in ${comanage_required}; do

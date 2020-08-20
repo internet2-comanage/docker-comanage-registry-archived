@@ -43,6 +43,7 @@ COPY edumember.ldif /etc/ldap/schema/
 COPY eduperson.ldif /etc/ldap/schema/
 COPY openssh-lpk.ldif /etc/ldap/schema/
 COPY voperson.ldif /etc/ldap/schema/
+COPY voposixaccount.ldif /etc/ldap/schema/
 
 VOLUME [ "/var/lib/ldap", "/etc/ldap/slapd.d" ]
 
