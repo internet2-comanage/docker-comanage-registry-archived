@@ -30,7 +30,7 @@ as the relational database.
 * Clone this repository:
 
 ```
-git clone https://github.com/Internet2/comanage-registry-docker.git
+git clone https://github.internet2.edu/docker/comanage-registry-docker.git
 cd comanage-registry-docker
 ```
 

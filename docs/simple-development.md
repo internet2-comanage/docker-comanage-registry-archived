@@ -46,7 +46,7 @@ mkdir -p $HOME/comanage-data/postgresql/data
 
 ```
 cd $HOME
-git clone https://github.com/Internet2/comanage-registry.git
+git clone https://github.internet2.edu/docker/comanage-registry-docker.git
 ```
 
 * Change directories into the repository you just
