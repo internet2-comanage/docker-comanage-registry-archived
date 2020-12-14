@@ -46,6 +46,7 @@ section for links to documentation on how to deploy the images as services.
 
 * [COmanage Registry base image](comanage-registry-base/README.md)
 * [COmanage Registry with Basic Authentication](comanage-registry-basic-auth/README.md)
+* [COmanage Registry for Developers with Basic Authentication](comanage-registry-basic-auth-develop/README.md)
 * [COmanage Registry with Shibboleth SP base image](comanage-registry-shibboleth-sp-base/README.md)
 * [COmanage Registry with Shibboleth SP](comanage-registry-shibboleth-sp/README.md)
 * [COmanage Registry with mod\_auth\_openidc](comanage-registry-mod-auth-openidc/README.md)
@@ -85,6 +86,7 @@ The following link to detailed instructions for a number of deployment scenarios
 
 * [COmanage Registry base image](comanage-registry-base/README.md)
 * [COmanage Registry with Basic Authentication](comanage-registry-basic-auth/README.md)
+* [COmanage Registry for Developers with Basic Authentication](comanage-registry-basic-auth-develop/README.md)
 * [COmanage Registry with Shibboleth SP base image](comanage-registry-shibboleth-sp-base/README.md)
 * [COmanage Registry with Shibboleth SP](comanage-registry-shibboleth-sp/README.md)
 * [COmanage Registry with mod\_auth\_openidc](comanage-registry-mod-auth-openidc/README.md)
