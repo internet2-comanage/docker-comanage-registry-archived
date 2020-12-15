@@ -116,3 +116,4 @@ The following link to detailed instructions for a number of deployment scenarios
 * [Executing LDIF Files](docs/slapd-ldif.md)
 * [OpenLDAP slapd for COmanage Registry Volumes and Data Persistence](docs/openldap-volumes-and-data-persistence.md)
 * [Simple Development Sandbox](docs/simple-development.md)
+* [Simple Plugin Development Sandbox with MariaDB](docs/simple-development-plugin-mariadb.md)
