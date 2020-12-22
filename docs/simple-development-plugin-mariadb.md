@@ -237,7 +237,7 @@ volumes:
       source: ${HOME}/comanage/srv/comanage-registry/local
       target: /srv/comanage-registry/local
     - type: bind
-      source: ${HOME}/etc/apache2/basic-auth
+      source: ${HOME}/comanage/etc/apache2/basic-auth
       target: /etc/apache2/basic-auth
 ```
 
