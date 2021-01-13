@@ -27,6 +27,20 @@ else
 fi
 
 ##########################################
+# Configure CakePHP cache disable
+# Globals:
+#   COMANAGE_REGISTRY_DIR
+#   OUTPUT
+# Arguments:
+#   None
+# Returns:
+#   None
+##########################################
+function comanage_utils::configure_cache_disable() {
+    sed -i -e '/Cache.disable/ s+/++g' "$COMANAGE_REGISTRY_DIR/app/Config/core.php" 
+}
+
+##########################################
 # Configure CakePHP debug level
 # Globals:
 #   COMANAGE_REGISTRY_DIR
@@ -297,6 +311,8 @@ function comanage_utils::exec_cron() {
     comanage_utils::wait_database_connectivity
 
     comanage_utils::registry_clear_cache
+
+    comanage_utils::configure_cache_disable
 
     comanage_utils::tmp_ownership
 
