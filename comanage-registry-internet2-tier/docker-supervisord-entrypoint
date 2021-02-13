@@ -57,4 +57,4 @@ exec 1<&-
 exec 2<&-
 
 # Start supervisord
-exec /usr/bin/supervisord -c /usr/local/etc/supervisord.conf
+exec /opt/app-root/bin/supervisord -c /usr/local/etc/supervisord.conf
