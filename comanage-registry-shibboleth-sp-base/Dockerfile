@@ -35,7 +35,7 @@ RUN apt-get update \
             wget \
             zlib1g-dev
 
-ARG LOG4SHIB_URL=http://shibboleth.net/downloads/log4shib/2.0.0/log4shib-2.0.0.tar.gz
+ARG LOG4SHIB_URL=https://shibboleth.net/downloads/log4shib/2.0.0/log4shib-2.0.0.tar.gz
 
 RUN wget -O log4shib.tar.gz "${LOG4SHIB_URL}" \
       && mkdir -p src \
@@ -138,7 +138,7 @@ RUN wget -O opensamlc.tar.gz "${OPENSAMLC_URL}" \
       && cd .. \
       && rm -r src 
 
-ARG SHIBBOLETH_SP_URL=http://shibboleth.net/downloads/service-provider/3.2.0/shibboleth-sp-3.2.0.tar.gz
+ARG SHIBBOLETH_SP_URL=http://shibboleth.net/downloads/service-provider/3.2.1/shibboleth-sp-3.2.1.tar.gz
 
 RUN wget -O shibboleth-sp.tar.gz "${SHIBBOLETH_SP_URL}" \
       && mkdir -p src \
