@@ -52,7 +52,7 @@ docker build \
 ## Building Example
 
 ```
-export COMANAGE_REGISTRY_VERSION=3.3.1
+export COMANAGE_REGISTRY_VERSION=3.3.3
 export COMANAGE_REGISTRY_BASE_IMAGE_VERSION=1
 export COMANAGE_REGISTRY_CRON_IMAGE_VERSION=1
 TAG="${COMANAGE_REGISTRY_VERSION}-${COMANAGE_REGISTRY_CRON_IMAGE_VERSION}"
@@ -165,7 +165,7 @@ To run this image:
 docker run -d \
   --name comanage-registry-cron \
   -v /opt/comanage-registry-local:/srv/comanage-registry/local \
-  comanage-registry-cron:3.3.1-1
+  comanage-registry-cron:3.3.3-1
 ```
 
 ## Logging
