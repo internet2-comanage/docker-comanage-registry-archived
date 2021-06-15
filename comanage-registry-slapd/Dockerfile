@@ -16,7 +16,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-ARG COMANAGE_REGISTRY_SLAPD_BASE_IMAGE_VERSION=2
+ARG COMANAGE_REGISTRY_SLAPD_BASE_IMAGE_VERSION=5
 FROM comanage-registry-slapd-base:${COMANAGE_REGISTRY_SLAPD_BASE_IMAGE_VERSION}
 
 ARG COMANAGE_REGISTRY_SLAPD_BASE_IMAGE_VERSION
