@@ -89,6 +89,14 @@ provided that the file it points to exists and is readable.
 * Example: database-server.my.org
 * Note: \[[2](#note02)\]
 
+```COMANAGE_REGISTRY_DATABASE_PORT```
+
+* Description: database server port
+* Required: no
+* Default: unset 
+* Example: 5433
+* Note: \[[2](#note02)\]
+
 ```COMANAGE_REGISTRY_DATABASE_USER```
 
 * Description: database username
