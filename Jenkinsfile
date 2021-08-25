@@ -14,7 +14,7 @@ pipeline {
                     maintainer = maintain()
                     imagename = imagename()
                     version= registryversion()
-                    if(env.BRANCH_NAME == "master") {
+                    if(env.BRANCH_NAME == "main") {
                        tag = "latest"
                     } else {
                        tag = env.BRANCH_NAME
