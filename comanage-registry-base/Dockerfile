@@ -16,7 +16,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-FROM php:7.3.28-apache-buster
+FROM php:7.3.30-apache-bullseye
 
 # Official PHP image with Apache HTTPD includes
 # --with-openssl
@@ -26,7 +26,7 @@ FROM php:7.3.28-apache-buster
 RUN apt-get update && apt-get install -y \
          libldap-2.4-2 \
          libldap2-dev \
-         libmariadbclient-dev \
+         libmariadb-dev \
          libpq-dev \
          libxml2 \
          libxslt1-dev \
