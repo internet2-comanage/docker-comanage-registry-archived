@@ -42,7 +42,7 @@ RUN yum -y update \
             mariadb-devel \
             openldap-devel \
             openssl-devel \
-            postgresql-devel \
+            rh-postgresql13-devel \
             re2c \
             wget \
         && yum clean all
