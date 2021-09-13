@@ -39,4 +39,4 @@ if [[ -z "${POSTGRES_PASSWORD}" && -z "${POSTGRES_PASSWORD_FILE}" ]]; then
     export POSTGRES_PASSWORD
 fi
 
-exec "/docker-entrypoint.sh" "$@"
+exec "docker-entrypoint.sh" "$@"
