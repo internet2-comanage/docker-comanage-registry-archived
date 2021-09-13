@@ -1,7 +1,14 @@
 SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 MAILTO=""
-# Deprecated job to run expirations, syncorgsources, and groupvalidity tasks (until Registry v4.0.0)
-0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job -q
-# Run the job queue for CO 1 every 5 minutes starting at minute 0
+# Run Expiration Policies for CO 1 once a day at 1:00 AM
+0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Expire -s --coid 1
+
+# Run Synchronize Org Identity Sources for CO 1 once a day at 1:00 AM
+0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Sync -s --coid 1
+
+# Run Validate Group Member for CO 1 once a day at 1:00 AM
+0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.ValidateGroupMember -s --coid 1
+
+# Run queued jobs for CO 1 every 5 minutes
 0-59/5 * * * * cd /srv/comanage-registry/app && ./Console/cake job -q -r -c 1
