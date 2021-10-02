@@ -20,7 +20,7 @@ FROM centos/python-38-centos7 AS php-build
 
 USER root
 
-ARG PHP_VERSION=7.3.30
+ARG PHP_VERSION=7.3.31
 ARG PHP_SRC_URL=https://github.com/php/php-src/archive/php-${PHP_VERSION}.tar.gz
 
 RUN yum -y install epel-release \
