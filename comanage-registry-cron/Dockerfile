@@ -28,6 +28,7 @@ RUN apt-get update \
 
 COPY --chown=root:root root-crontab /etc/crontab
 COPY --chown=root:root www-data-crontab /srv/comanage-registry/local/crontab
+COPY --chown=root:root ldap.conf /etc/ldap/ldap.conf
 
 RUN /usr/bin/crontab -u www-data /srv/comanage-registry/local/crontab \
       && /usr/sbin/usermod --shell /bin/bash www-data \
