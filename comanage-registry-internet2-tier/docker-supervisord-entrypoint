@@ -56,5 +56,8 @@ ln -s /tmp/logcrond /var/log/cron > "$OUTPUT" 2>&1
 exec 1<&-
 exec 2<&-
 
+# Enable the SCL PostgreSQL installation
+source scl_source enable rh-postgresql13
+
 # Start supervisord
 exec /opt/app-root/bin/supervisord -c /usr/local/etc/supervisord.conf

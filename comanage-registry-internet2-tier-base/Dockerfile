@@ -20,6 +20,11 @@ FROM centos/python-38-centos7 AS php-build
 
 USER root
 
+RUN yum -y remove \
+    postgresql-libs \
+    postgresql-devel \
+    postgresql
+
 ARG PHP_VERSION=7.3.31
 ARG PHP_SRC_URL=https://github.com/php/php-src/archive/php-${PHP_VERSION}.tar.gz
 
@@ -42,7 +47,8 @@ RUN yum -y update \
             mariadb-devel \
             openldap-devel \
             openssl-devel \
-            rh-postgresql13-devel \
+            rh-postgresql13 \
+            rh-postgresql13-postgresql-devel \
             re2c \
             wget \
         && yum clean all
@@ -59,6 +65,7 @@ ENV PHP_CPPFLAGS="$PHP_CFLAGS"
 ENV PHP_LDFLAGS="-Wl,-O1 -Wl,--hash-style=both -pie"
 
 RUN cd php-src \
+        && source scl_source enable rh-postgresql13 \
         && ./buildconf --force \
         && ./configure \
             --disable-cgi \
@@ -75,8 +82,8 @@ RUN cd php-src \
             --with-openssl \
             --with-password-argon2 \
             --with-pdo-mysql \
-            --with-pdo-pgsql \
-            --with-pgsql \
+            --with-pdo-pgsql=/opt/rh/rh-postgresql13/root \
+            --with-pgsql=/opt/rh/rh-postgresql13/root \
             --with-sodium \
             --with-xsl \
             --with-zlib \
