@@ -52,7 +52,7 @@ docker build \
 ## Building Example
 
 ```
-export COMANAGE_REGISTRY_VERSION=3.3.3
+export COMANAGE_REGISTRY_VERSION=4.0.1
 export COMANAGE_REGISTRY_BASE_IMAGE_VERSION=1
 export COMANAGE_REGISTRY_CRON_IMAGE_VERSION=1
 TAG="${COMANAGE_REGISTRY_VERSION}-${COMANAGE_REGISTRY_CRON_IMAGE_VERSION}"
@@ -135,9 +135,16 @@ If no crontab file is found the container uses this default crontab file:
 SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
 MAILTO=""
-# Deprecated job to run expirations, syncorgsources, and groupvalidity tasks (until Registry v4.0.0)
-0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job -q
-# Run the job queue for CO 1 every 5 minutes starting at minute 0
+# Run Expiration Policies for CO 1 once a day at 1:00 AM
+0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Expire -s --coid 1
+
+# Run Synchronize Org Identity Sources for CO 1 once a day at 1:00 AM
+0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.Sync -s --coid 1
+
+# Run Validate Group Member for CO 1 once a day at 1:00 AM
+0 1 * * * cd /srv/comanage-registry/app && ./Console/cake job CoreJob.ValidateGroupMember -s --coid 1
+
+# Run queued jobs for CO 1 every 5 minutes
 0-59/5 * * * * cd /srv/comanage-registry/app && ./Console/cake job -q -r -c 1
 ```
 
@@ -165,7 +172,7 @@ To run this image:
 docker run -d \
   --name comanage-registry-cron \
   -v /opt/comanage-registry-local:/srv/comanage-registry/local \
-  comanage-registry-cron:3.3.3-1
+  comanage-registry-cron:4.0.1-1
 ```
 
 ## Logging

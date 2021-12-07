@@ -50,7 +50,7 @@ docker run -d \
   -v /opt/comanage-registry-local:/srv/comanage-registry/local \
   -p 80:80 \
   -p 443:443 \
-  comanage-registry:3.3.3-shibboleth-sp-1
+  comanage-registry:4.0.1-shibboleth-sp-1
 ```
 
 After the image is instantiated into a container for the first time
