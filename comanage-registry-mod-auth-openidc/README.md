@@ -98,7 +98,7 @@ OIDCClientSecret w5TmBFgrLEZVl7P3VYw5
 OIDCScope "openid email profile org.cilogon.userinfo"
 OIDCCryptoPassphrase X7iAVpP9c3vr3WTsxrd7
 
-OIDCRedirectURI https://registry.cilogon.org/secure/redirect
+OIDCRedirectURI https://registry.myschool.edu/secure/redirect
 
 <Location /secure/redirect>
   AuthType openid-connect
