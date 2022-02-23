@@ -59,7 +59,7 @@ docker build \
 ## Building Example
 
 ```
-export COMANAGE_REGISTRY_VERSION=4.0.1
+export COMANAGE_REGISTRY_VERSION=4.0.2
 export COMANAGE_REGISTRY_BASE_IMAGE_VERSION=1
 export COMANAGE_REGISTRY_BASIC_AUTH_DEVELOP_IMAGE_VERSION=1
 TAG="${COMANAGE_REGISTRY_VERSION}-basic-auth-develop-${COMANAGE_REGISTRY_BASIC_AUTH_DEVELOP_IMAGE_VERSION}" 
@@ -111,7 +111,7 @@ docker run -d \
   -v /opt/comanage-registry-local:/srv/comanage-registry/local \
   -p 80:80 \
   -p 443:443 \
-  comanage-registry:4.0.1-basic-auth-develop-1
+  comanage-registry:4.0.2-basic-auth-develop-1
 ```
 
 ## Logging
