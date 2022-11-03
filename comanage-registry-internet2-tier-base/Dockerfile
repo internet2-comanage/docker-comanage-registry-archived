@@ -25,7 +25,7 @@ RUN yum -y remove \
     postgresql-devel \
     postgresql
 
-ARG PHP_VERSION=7.3.33
+ARG PHP_VERSION=7.4.33
 ARG PHP_SRC_URL=https://github.com/php/php-src/archive/php-${PHP_VERSION}.tar.gz
 
 RUN yum -y install epel-release \
@@ -45,6 +45,7 @@ RUN yum -y update \
             libxslt-devel \
             make \
             mariadb-devel \
+            oniguruma-devel \
             openldap-devel \
             openssl-devel \
             rh-postgresql13 \
@@ -107,6 +108,7 @@ RUN rm -rf php-src \
             libxslt-devel \
             make \
             mariadb-devel \
+            oniguruma-devel \
             openldap-devel \
             openssl-devel \
             postgresql-devel \
