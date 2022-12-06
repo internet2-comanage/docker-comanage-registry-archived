@@ -25,7 +25,7 @@ RUN yum -y remove \
     postgresql-devel \
     postgresql
 
-ARG PHP_VERSION=7.4.33
+ARG PHP_VERSION=8.0.26
 ARG PHP_SRC_URL=https://github.com/php/php-src/archive/php-${PHP_VERSION}.tar.gz
 
 RUN yum -y install epel-release \
@@ -61,9 +61,9 @@ RUN mkdir php-src \
         && tar zxf php-src.tar.gz -C php-src --strip-components=1 \
         && rm php-src.tar.gz
 
-ENV PHP_CFLAGS="-fstack-protector-strong -fpic -fpie -O2"
+ENV PHP_CFLAGS="-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64"
 ENV PHP_CPPFLAGS="$PHP_CFLAGS"
-ENV PHP_LDFLAGS="-Wl,-O1 -Wl,--hash-style=both -pie"
+ENV PHP_LDFLAGS="-Wl,-O1 -pie"
 
 RUN cd php-src \
         && source scl_source enable rh-postgresql13 \
@@ -88,6 +88,7 @@ RUN cd php-src \
             --with-sodium \
             --with-xsl \
             --with-zlib \
+	    --with-pic \
         && export CFLAGS="$PHP_CFLAGS" \
         && export CPPFLAGS="$PHP_CPPFLAGS" \
         && export LDFLAGS="$PHP_LDFLAGS" \
