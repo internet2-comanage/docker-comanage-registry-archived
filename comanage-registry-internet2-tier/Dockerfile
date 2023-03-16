@@ -145,7 +145,7 @@ EXPOSE 80 443
 # following line (to prevent other scripts from processing it).
 #####     ENV TIER_BEACON_OPT_OUT True
 
-ENV TIER_RELEASE=230202
+ENV TIER_RELEASE=230315
 ENV TIER_MAINTAINER=tier
 
 WORKDIR /srv/comanage-registry

@@ -50,7 +50,7 @@ wiki page for the list of releases. We recommend using the latest release.
 Here is an example (but please check the wiki page for the latest release number):
 
 ```
-export COMANAGE_REGISTRY_VERSION=4.0.2
+export COMANAGE_REGISTRY_VERSION=4.1.2
 ```
 
 * Define the shell variable `COMANAGE_REGISTRY_BASE_IMAGE_VERSION` to be the
@@ -110,7 +110,7 @@ popd
 
 ## Running the InCommon TAP image
 
-* Install Docker. These instructions require version 17.05 or higher.
+* Install Docker. 
 
 * Initialize the Docker Swarm:
 
@@ -190,12 +190,12 @@ If you are using a pre-built InCommon TAP image change the `image` below for
 the comanage-registry service to be the name of the TAP image you are using:
 
 ```
-version: '3.1'
+version: '3.8'
 
 services:
 
     comanage-registry-database:
-        image: mariadb:10.2
+        image: mariadb:10.4.28
         volumes:
             - /srv/docker/var/lib/mysql:/var/lib/mysql
         environment:
