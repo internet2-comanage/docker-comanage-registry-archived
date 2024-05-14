@@ -88,7 +88,7 @@ RUN cd php-src \
             --with-sodium \
             --with-xsl \
             --with-zlib \
-	    --with-pic \
+            --with-pic \
         && export CFLAGS="$PHP_CFLAGS" \
         && export CPPFLAGS="$PHP_CPPFLAGS" \
         && export LDFLAGS="$PHP_LDFLAGS" \

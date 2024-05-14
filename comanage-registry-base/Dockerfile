@@ -69,11 +69,12 @@ RUN mkdir -p ${COMANAGE_REGISTRY_DIR} \
       && curl -L -o comanage.tar.gz ${COMANAGE_REGISTRY_SRC_URL} \
       && tar -zxf comanage.tar.gz -C ${COMANAGE_REGISTRY_DIR} --strip-components=1 \
       && rm -f comanage.tar.gz \
-      && rm -f ${COMANAGE_REGISTRY_DIR}/app/tmp \
+      && rm -rf ${COMANAGE_REGISTRY_DIR}/app/tmp \
       && cp -r ${COMANAGE_REGISTRY_DIR}/app/tmp.dist ${COMANAGE_REGISTRY_DIR}/app/tmp \
       && chown -R www-data:www-data ${COMANAGE_REGISTRY_DIR}/app/tmp \
       && cd /var/www/html \
       && ln -s ${COMANAGE_REGISTRY_DIR}/app/webroot registry \
+      && chown -h www-data:www-data registry \
       && rm -rf ${COMANAGE_REGISTRY_DIR}/local/*
 
 RUN rm -rf /tmp/build
