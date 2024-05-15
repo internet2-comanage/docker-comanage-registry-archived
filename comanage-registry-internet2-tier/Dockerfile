@@ -108,13 +108,20 @@ RUN cd /etc/httpd/conf.d \
     && ln -s /etc/pki/tls/private/localhost.key privkey.pem \
     && chmod 755 /usr/local/bin/sendtierbeacon.sh \
     && chmod 755 /usr/local/bin/setupcron.sh \
+    && rm -f /etc/shibboleth/shibboleth2.xml \
+    && rm -f /etc/httpd/conf.modules.d/mod_lua.so \
     && /usr/local/bin/setupcron.sh \
+    && rm -rf ${COMANAGE_REGISTRY_DIR}/app/tmp \
+    && cp -r ${COMANAGE_REGISTRY_DIR}/app/tmp.dist ${COMANAGE_REGISTRY_DIR}/app/tmp \
+    && chown -R apache:apache ${COMANAGE_REGISTRY_DIR}/app/tmp \
+    && rm -rf ${COMANAGE_REGISTRY_DIR}/local/* \
+    && ln -s ${COMANAGE_REGISTRY_DIR}/local /local \
+    && ln -s ${COMANAGE_REGISTRY_DIR}/app/tmp ${COMANAGE_REGISTRY_DIR}/local/tmp \
+    && chown -h apache:apache ${COMANAGE_REGISTRY_DIR}/local/tmp \
     && cd /var/www/html \
     && ln -s ${COMANAGE_REGISTRY_DIR}/app/webroot registry \
-    && rm -rf ${COMANAGE_REGISTRY_DIR}/local/* \
-    && chown -R apache:apache ${COMANAGE_REGISTRY_DIR}/app/tmp \
-    && rm -f /etc/shibboleth/shibboleth2.xml \
-    && rm -f /etc/httpd/conf.modules.d/mod_lua.so
+    && chown -h apache:apache registry
+
 
 # Allow values for first administrator bootstrapped into the
 # platform to be specified at image build time, in addition to
