@@ -162,7 +162,7 @@ When used together the resulting PHP is
 * Description: Email server host
 * Required: no
 * Default: none
-* Example: tls://smtp.gmail.com
+* Example: tls://smtp.gmail.com OR smtp.gmail.com if the TLS option is used
 * Note: \[[3](#note03)\]
 
 ```COMANAGE_REGISTRY_EMAIL_PORT```
@@ -170,7 +170,15 @@ When used together the resulting PHP is
 * Description: Email server port
 * Required: no
 * Default: none
-* Example: 465
+* Example: 465 or 587
+* Note: \[[3](#note03)\]
+
+```COMANAGE_REGISTRY_EMAIL_TLS```
+
+* Description: STARTTLS SMTP extension using the tls option
+* Required: no
+* Default: none
+* Example: true
 * Note: \[[3](#note03)\]
 
 ```COMANAGE_REGISTRY_EMAIL_ACCOUNT```

@@ -140,6 +140,7 @@ function comanage_utils::consume_injected_environment() {
         COMANAGE_REGISTRY_EMAIL_FROM
         COMANAGE_REGISTRY_EMAIL_TRANSPORT
         COMANAGE_REGISTRY_EMAIL_HOST
+        COMANAGE_REGISTRY_EMAIL_TLS
         COMANAGE_REGISTRY_EMAIL_PORT
         COMANAGE_REGISTRY_EMAIL_ACCOUNT
         COMANAGE_REGISTRY_EMAIL_ACCOUNT_PASSWORD
@@ -450,6 +451,7 @@ EOF
 #   COMANAGE_REGISTRY_EMAIL_FROM
 #   COMANAGE_REGISTRY_EMAIL_HOST
 #   COMANAGE_REGISTRY_EMAIL_PORT
+#   COMANAGE_REGISTRY_EMAIL_TLS
 #   COMANAGE_REGISTRY_EMAIL_TRANSPORT
 #   COMANAGE_REGISTRY_DIR
 # Arguments:
@@ -511,6 +513,12 @@ EOF
     if [[ -n "${COMANAGE_REGISTRY_EMAIL_PORT}" ]]; then
         php_string+=$'\n\t\t'
         php_string+="'port' => ${COMANAGE_REGISTRY_EMAIL_PORT},"
+    fi
+
+    # set tls if provided
+    if [[ -n "${COMANAGE_REGISTRY_EMAIL_TLS}" ]]; then
+        php_string+=$'\n\t\t'
+        php_string+="'tls' => ${COMANAGE_REGISTRY_EMAIL_TLS},"
     fi
 
     if [[ -n "${COMANAGE_REGISTRY_EMAIL_ACCOUNT}" ]]; then
