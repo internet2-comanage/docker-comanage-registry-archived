@@ -5,7 +5,7 @@ pipeline {
         maintainer_credential_ref = 'dockerhub-tier'
         imagename = 'g'
         tag = 'l'
-        version='4.3.3'
+        version='4.3.4'
     }
     stages {
         stage('Setting build context') {

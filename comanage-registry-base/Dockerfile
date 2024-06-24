@@ -16,7 +16,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-FROM php:8.1.28-apache-bullseye
+FROM php:8.1.29-apache-bullseye
 
 # Official PHP image with Apache HTTPD includes
 # --with-openssl
@@ -38,7 +38,7 @@ RUN apt-get update \
          zlib1g \
          libpcre3-dev \
       && docker-php-ext-configure pgsql -with-pgsql=/usr/local/pgsql \
-      && docker-php-ext-configure ldap --with-libdir=lib/x86_64-linux-gnu \
+      && docker-php-ext-configure ldap --with-libdir=lib/$(uname -m)-linux-gnu \
       && docker-php-ext-configure mysqli \
       && docker-php-ext-install xsl pdo pdo_mysql pdo_pgsql mysqli pgsql ldap \
       && docker-php-source delete \
