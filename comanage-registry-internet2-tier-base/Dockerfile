@@ -25,6 +25,15 @@ RUN yum -y remove \
     postgresql-devel \
     postgresql
 
+# Centos 7 has reached EOL (End of Life) today, 1 July 2024,
+# thus mirrorlist.centos.org is no longer required.
+# In order to install packages,
+# you have to adjust repositories from "mirrorlist" to "baseurl"
+# Rebuild shibboleth
+COPY mirrorcentos.sh /opt/mirrorcentos.sh
+RUN chmod +x /opt/mirrorcentos.sh
+RUN ["/bin/bash", "-c", "/opt/mirrorcentos.sh"]
+
 ARG PHP_VERSION=8.1.29
 ARG PHP_SRC_URL=https://github.com/php/php-src/archive/php-${PHP_VERSION}.tar.gz
 
