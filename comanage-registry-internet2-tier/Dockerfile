@@ -28,6 +28,10 @@ FROM centos/python-38-centos7
 
 USER root
 
+COPY mirrorcentos.sh /opt/mirrorcentos.sh
+RUN chmod +x /opt/mirrorcentos.sh
+RUN ["/bin/bash", "-c", "/opt/mirrorcentos.sh"]
+
 ARG COMANAGE_REGISTRY_VERSION
 ENV COMANAGE_REGISTRY_VERSION ${COMANAGE_REGISTRY_VERSION}
 LABEL comanage_registry_version=${COMANAGE_REGISTRY_VERSION}
