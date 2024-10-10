@@ -5,7 +5,7 @@ pipeline {
         maintainer_credential_ref = 'dockerhub-tier'
         imagename = 'g'
         tag = 'l'
-        version='4.3.5'
+        version='4.4.0-rc1'
     }
     stages {
         stage('Setting build context') {
@@ -55,7 +55,7 @@ pipeline {
                                       "--build-arg COMANAGE_REGISTRY_I2_BASE_IMAGE_VERSION=1 " + 
                                       "-f ./$image_dir/Dockerfile ./$image_dir"
                       def tap_image = docker.build("$image_to_build", "$build_arg")
-                      tap_image.push("$tag")
+//                       tap_image.push("$tag")
 
                       image_to_build = "$maintainer/$imagename-cron"
                       image_dir = 'comanage-registry-cron'
