@@ -16,7 +16,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-FROM php:8.1.29-apache-bullseye
+FROM php:8.2.24-apache-bookworm
 
 # Official PHP image with Apache HTTPD includes
 # --with-openssl
@@ -26,7 +26,7 @@ FROM php:8.1.29-apache-bullseye
 RUN apt-get update \
       && apt-get upgrade -y \
       && apt-get install -y \
-         libldap-2.4-2 \
+         libldap-2.5-0 \
          libldap2-dev \
          libmariadb-dev \
          libpq-dev \

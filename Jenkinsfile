@@ -5,7 +5,7 @@ pipeline {
         maintainer_credential_ref = 'dockerhub-tier'
         imagename = 'g'
         tag = 'l'
-        version='4.3.5'
+        version='4.4.0-rc2'
     }
     stages {
         stage('Setting build context') {
@@ -45,7 +45,7 @@ pipeline {
                       image_dir = 'comanage-registry-internet2-tier-base'
                       build_arg = '--no-cache ' +
                                       "-f ./$image_dir/Dockerfile ./$image_dir"
-                      def tap_base_image = docker.build("$image_to_build", "$build_arg")
+//                       def tap_base_image = docker.build("$image_to_build", "$build_arg")
 
                       image_to_build = "$maintainer/$imagename"
                       image_dir = 'comanage-registry-internet2-tier'
@@ -54,8 +54,8 @@ pipeline {
                                       "--build-arg COMANAGE_REGISTRY_BASE_IMAGE_VERSION=1 " +
                                       "--build-arg COMANAGE_REGISTRY_I2_BASE_IMAGE_VERSION=1 " + 
                                       "-f ./$image_dir/Dockerfile ./$image_dir"
-                      def tap_image = docker.build("$image_to_build", "$build_arg")
-                      tap_image.push("$tag")
+//                       def tap_image = docker.build("$image_to_build", "$build_arg")
+//                       tap_image.push("$tag")
 
                       image_to_build = "$maintainer/$imagename-cron"
                       image_dir = 'comanage-registry-cron'
